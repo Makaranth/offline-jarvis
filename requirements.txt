@@ -1,0 +1,27 @@
+# --- core (required) -------------------------------------------------------
+numpy>=1.24
+httpx>=0.27
+sounddevice>=0.4.6          # mic + speaker (PortAudio; on Linux: sudo apt install libportaudio2)
+faster-whisper>=1.0.3       # local STT
+
+# --- TTS (Piper recommended; OS TTS used as a fallback) ----------------------
+piper-tts>=1.2.0
+pyttsx3>=2.90               # OS TTS fallback (Linux also needs: sudo apt install espeak-ng)
+pywin32; sys_platform == "win32"
+
+# --- Phase 3: Offline Vision, OCR & Desktop Interaction --------------------
+mss>=9.0.1                  # fast multi-monitor DPI-aware screen capture
+opencv-python>=4.9.0        # image preprocessing, template matching, camera capture
+pytesseract>=0.3.10         # local Tesseract OCR wrapper
+Pillow>=10.2.0              # image handling & resizing
+pywinauto>=0.6.8; sys_platform == "win32"   # Windows UI Automation (UIA)
+
+# --- optional, improves specific tools ------------------------------------
+scipy>=1.10                 # higher-quality resampling of TTS audio
+psutil>=5.9                 # system_status tool
+pyautogui>=0.9.54           # type_text & fallback GUI interaction
+pycaw; sys_platform == "win32"   # set_volume on Windows
+comtypes; sys_platform == "win32"
+
+# --- testing ---------------------------------------------------------------
+pytest>=8.0.0

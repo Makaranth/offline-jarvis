@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+data/*
+!data/.gitkeep
+models/piper/*.onnx
+models/piper/*.onnx.json
+!models/piper/.gitkeep
